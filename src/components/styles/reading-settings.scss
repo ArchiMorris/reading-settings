@@ -1,0 +1,545 @@
+/* ==========================================================================
+   Настройки чтения для Quartz
+   Все настройки это атрибуты data-rs-* на <html>, ставятся скриптом.
+   !important нужен потому, что стили плагинов Quartz лежат в слоях (@layer),
+   а переменные темы и шрифтов объявлены в соседних слоях: без !important
+   порядок слоёв может перебить наши значения.
+   ========================================================================== */
+
+/* ---------- Цветовые схемы ---------- */
+
+html:root[data-rs-scheme="sepia"] {
+  --light: #f3ead3 !important;
+  --lightgray: #e2d5b5 !important;
+  --gray: #9c8c6d !important;
+  --darkgray: #5a4632 !important;
+  --dark: #34261a !important;
+  --secondary: #8c4a1c !important;
+  --tertiary: #b8621f !important;
+  --highlight: rgba(140, 74, 28, 0.12) !important;
+  --textHighlight: #f2d27a99 !important;
+  color-scheme: light;
+}
+
+html:root[data-rs-scheme="paper"] {
+  --light: #fcfbf8 !important;
+  --lightgray: #e9e6df !important;
+  --gray: #a39e92 !important;
+  --darkgray: #3a3a3a !important;
+  --dark: #161616 !important;
+  --secondary: #2f5d8a !important;
+  --tertiary: #4c8bc0 !important;
+  --highlight: rgba(47, 93, 138, 0.12) !important;
+  --textHighlight: #fff2a688 !important;
+  color-scheme: light;
+}
+
+html:root[data-rs-scheme="terminal"] {
+  --light: #050a06 !important;
+  --lightgray: #10261a !important;
+  --gray: #2f7a46 !important;
+  --darkgray: #4dff88 !important;
+  --dark: #9dffc0 !important;
+  --secondary: #c8ff5a !important;
+  --tertiary: #e6ff9a !important;
+  --highlight: rgba(77, 255, 136, 0.12) !important;
+  --textHighlight: #4dff8855 !important;
+  --bodyFont: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace !important;
+  --headerFont: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, Menlo, monospace !important;
+  color-scheme: dark;
+}
+
+/* ---------- Выносные блоки (callout) ----------
+   У каждого типа свой цвет. Имена переменных --color, --border, --bg
+   подтверждены по стилям сайта. Для схемы "как на сайте" цвета не трогаем. */
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout] {
+  --color: #4dff88 !important;
+  --border: #4dff8844 !important;
+  --bg: #4dff8810 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout],
+html:root[data-rs-scheme="paper"] .callout[data-callout] {
+  --color: #3f6fb5 !important;
+  --border: #3f6fb544 !important;
+  --bg: #3f6fb510 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="note"] {
+  --color: #4dff88 !important;
+  --border: #4dff8844 !important;
+  --bg: #4dff8810 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="abstract"] {
+  --color: #4dffd0 !important;
+  --border: #4dffd044 !important;
+  --bg: #4dffd010 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="info"] {
+  --color: #4de8ff !important;
+  --border: #4de8ff44 !important;
+  --bg: #4de8ff10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="todo"] {
+  --color: #6ab7ff !important;
+  --border: #6ab7ff44 !important;
+  --bg: #6ab7ff10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="tip"] {
+  --color: #b8ff4d !important;
+  --border: #b8ff4d44 !important;
+  --bg: #b8ff4d10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="success"] {
+  --color: #7dff7d !important;
+  --border: #7dff7d44 !important;
+  --bg: #7dff7d10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="question"] {
+  --color: #ffe24d !important;
+  --border: #ffe24d44 !important;
+  --bg: #ffe24d10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="warning"] {
+  --color: #ffb84d !important;
+  --border: #ffb84d44 !important;
+  --bg: #ffb84d10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="failure"] {
+  --color: #ff6b6b !important;
+  --border: #ff6b6b44 !important;
+  --bg: #ff6b6b10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="danger"] {
+  --color: #ff4d4d !important;
+  --border: #ff4d4d44 !important;
+  --bg: #ff4d4d10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="bug"] {
+  --color: #ff4d9a !important;
+  --border: #ff4d9a44 !important;
+  --bg: #ff4d9a10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="example"] {
+  --color: #c792ff !important;
+  --border: #c792ff44 !important;
+  --bg: #c792ff10 !important;
+}
+
+html:root[data-rs-scheme="terminal"] .callout[data-callout="quote"] {
+  --color: #9aa5a0 !important;
+  --border: #9aa5a044 !important;
+  --bg: #9aa5a010 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="note"] {
+  --color: #3f6fb5 !important;
+  --border: #3f6fb544 !important;
+  --bg: #3f6fb510 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="note"] {
+  --color: #3f6fb5 !important;
+  --border: #3f6fb544 !important;
+  --bg: #3f6fb510 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="abstract"] {
+  --color: #2f8f8f !important;
+  --border: #2f8f8f44 !important;
+  --bg: #2f8f8f10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="abstract"] {
+  --color: #2f8f8f !important;
+  --border: #2f8f8f44 !important;
+  --bg: #2f8f8f10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="info"] {
+  --color: #2e86a8 !important;
+  --border: #2e86a844 !important;
+  --bg: #2e86a810 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="info"] {
+  --color: #2e86a8 !important;
+  --border: #2e86a844 !important;
+  --bg: #2e86a810 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="todo"] {
+  --color: #3d6fa8 !important;
+  --border: #3d6fa844 !important;
+  --bg: #3d6fa810 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="todo"] {
+  --color: #3d6fa8 !important;
+  --border: #3d6fa844 !important;
+  --bg: #3d6fa810 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="tip"] {
+  --color: #2f8f5a !important;
+  --border: #2f8f5a44 !important;
+  --bg: #2f8f5a10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="tip"] {
+  --color: #2f8f5a !important;
+  --border: #2f8f5a44 !important;
+  --bg: #2f8f5a10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="success"] {
+  --color: #3a8f3a !important;
+  --border: #3a8f3a44 !important;
+  --bg: #3a8f3a10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="success"] {
+  --color: #3a8f3a !important;
+  --border: #3a8f3a44 !important;
+  --bg: #3a8f3a10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="question"] {
+  --color: #b98a1f !important;
+  --border: #b98a1f44 !important;
+  --bg: #b98a1f10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="question"] {
+  --color: #b98a1f !important;
+  --border: #b98a1f44 !important;
+  --bg: #b98a1f10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="warning"] {
+  --color: #c0702a !important;
+  --border: #c0702a44 !important;
+  --bg: #c0702a10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="warning"] {
+  --color: #c0702a !important;
+  --border: #c0702a44 !important;
+  --bg: #c0702a10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="failure"] {
+  --color: #b23a3a !important;
+  --border: #b23a3a44 !important;
+  --bg: #b23a3a10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="failure"] {
+  --color: #b23a3a !important;
+  --border: #b23a3a44 !important;
+  --bg: #b23a3a10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="danger"] {
+  --color: #a82828 !important;
+  --border: #a8282844 !important;
+  --bg: #a8282810 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="danger"] {
+  --color: #a82828 !important;
+  --border: #a8282844 !important;
+  --bg: #a8282810 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="bug"] {
+  --color: #b23a6a !important;
+  --border: #b23a6a44 !important;
+  --bg: #b23a6a10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="bug"] {
+  --color: #b23a6a !important;
+  --border: #b23a6a44 !important;
+  --bg: #b23a6a10 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="example"] {
+  --color: #7a4fa8 !important;
+  --border: #7a4fa844 !important;
+  --bg: #7a4fa810 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="example"] {
+  --color: #7a4fa8 !important;
+  --border: #7a4fa844 !important;
+  --bg: #7a4fa810 !important;
+}
+
+html:root[data-rs-scheme="sepia"] .callout[data-callout="quote"] {
+  --color: #7a6f5d !important;
+  --border: #7a6f5d44 !important;
+  --bg: #7a6f5d10 !important;
+}
+
+html:root[data-rs-scheme="paper"] .callout[data-callout="quote"] {
+  --color: #7a6f5d !important;
+  --border: #7a6f5d44 !important;
+  --bg: #7a6f5d10 !important;
+}
+
+/* ---------- Шрифты (идут после схем: явный выбор шрифта сильнее схемы) ---------- */
+
+html:root[data-rs-font="serif"] {
+  --bodyFont: Georgia, "Times New Roman", "Noto Serif", serif !important;
+  --headerFont: Georgia, "Times New Roman", "Noto Serif", serif !important;
+}
+
+html:root[data-rs-font="sans"] {
+  --bodyFont: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  --headerFont: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+
+html:root[data-rs-font="mono"] {
+  --bodyFont: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace !important;
+  --headerFont: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace !important;
+}
+
+/* ---------- Размер текста (масштабирует всё, что задано в rem) ---------- */
+
+html:root[data-rs-size="s"] {
+  font-size: 90%;
+}
+html:root[data-rs-size="l"] {
+  font-size: 112%;
+}
+html:root[data-rs-size="xl"] {
+  font-size: 125%;
+}
+html:root[data-rs-size="xxl"] {
+  font-size: 140%;
+}
+
+/* ---------- Межстрочный интервал ---------- */
+
+html:root[data-rs-lh="tight"] .center article :is(p, li, blockquote, td, th, dt, dd) {
+  line-height: 1.4 !important;
+}
+html:root[data-rs-lh="loose"] .center article :is(p, li, blockquote, td, th, dt, dd) {
+  line-height: 1.85 !important;
+}
+html:root[data-rs-lh="xloose"] .center article :is(p, li, blockquote, td, th, dt, dd) {
+  line-height: 2.15 !important;
+}
+
+/* ---------- Ширина текстовой области ----------
+   По умолчанию средняя колонка 850px. У .center в Quartz стоит min-width: 100%,
+   поэтому для узкой ширины его нужно сбросить, иначе max-width не сработает. */
+
+html:root[data-rs-width="narrow"] #quartz-body > .center {
+  max-width: 40rem;
+  min-width: 0;
+  width: 100%;
+  justify-self: center;
+}
+html:root[data-rs-width="wide"] #quartz-root.page,
+html:root[data-rs-width="wide"] #quartz-root.page > #quartz-body {
+  max-width: 1800px !important;
+}
+html:root[data-rs-width="full"] #quartz-root.page,
+html:root[data-rs-width="full"] #quartz-root.page > #quartz-body {
+  max-width: none !important;
+}
+
+/* ---------- Контраст (после схем, поэтому селекторы специфичнее) ---------- */
+
+html:root[data-rs-contrast="high"][saved-theme="dark"]:not([data-rs-scheme]) {
+  --light: #000000 !important;
+  --lightgray: #5a5a5a !important;
+  --gray: #c4c4c4 !important;
+  --darkgray: #ffffff !important;
+  --dark: #ffffff !important;
+  --secondary: #ffb347 !important;
+  --tertiary: #ffd08a !important;
+}
+
+html:root[data-rs-contrast="high"][saved-theme="light"]:not([data-rs-scheme]) {
+  --light: #ffffff !important;
+  --lightgray: #767676 !important;
+  --gray: #4a4a4a !important;
+  --darkgray: #000000 !important;
+  --dark: #000000 !important;
+  --secondary: #8a3a00 !important;
+  --tertiary: #6b2c00 !important;
+}
+
+html:root[data-rs-contrast="high"][data-rs-scheme="sepia"] {
+  --lightgray: #b9a780 !important;
+  --gray: #5e5038 !important;
+  --darkgray: #1f140a !important;
+  --dark: #000000 !important;
+}
+
+html:root[data-rs-contrast="high"][data-rs-scheme="paper"] {
+  --lightgray: #bdbab0 !important;
+  --gray: #555555 !important;
+  --darkgray: #000000 !important;
+  --dark: #000000 !important;
+}
+
+html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
+  --gray: #4dbf74 !important;
+  --darkgray: #7dffa8 !important;
+  --dark: #d6ffe4 !important;
+}
+
+/* ---------- Боковые панели (только на широких экранах) ---------- */
+
+@media (min-width: 801px) {
+  html:root[data-rs-left="off"] #quartz-body > .left.sidebar {
+    display: none !important;
+  }
+  html:root[data-rs-right="off"] #quartz-body > .right.sidebar {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Панель настроек
+   Цвета берутся из переменных темы, поэтому панель повторяет выбранную схему.
+   ========================================================================== */
+
+.rs-root {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 300;
+  font-family: var(--bodyFont);
+}
+
+.rs-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--secondary);
+  font-family: var(--headerFont);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rs-toggle:hover {
+  border-color: var(--secondary);
+}
+
+.rs-toggle:focus-visible,
+.rs-opt:focus-visible,
+.rs-reset:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.rs-panel {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 3.5rem;
+  box-sizing: border-box;
+  width: min(21rem, calc(100vw - 2rem));
+  max-height: min(34rem, calc(100vh - 6rem));
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  background: var(--light);
+  color: var(--darkgray);
+}
+
+.rs-root[data-open="true"] .rs-panel {
+  display: block;
+}
+
+.rs-title {
+  margin: 0 0 0.85rem;
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rs-group {
+  min-width: 0;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  border: 0;
+}
+
+.rs-group legend {
+  padding: 0;
+  margin: 0 0 0.35rem;
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+.rs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rs-opt {
+  flex: 1 1 auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--darkgray);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.rs-opt:hover {
+  border-color: var(--gray);
+}
+
+.rs-opt[aria-pressed="true"] {
+  border-color: var(--secondary);
+  background: var(--highlight);
+  color: var(--secondary);
+}
+
+.rs-reset {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--darkgray);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.rs-reset:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
