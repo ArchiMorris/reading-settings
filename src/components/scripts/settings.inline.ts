@@ -186,8 +186,15 @@
 
   // После перехода между страницами (режим SPA) разметка панели создаётся заново.
   function delayedGraphRefresh() {
+    var el = document.documentElement
     if ((state.scheme && state.scheme !== "default") || state.contrast === "high") {
       setTimeout(notifyGraph, 700)
+      // даём графу время перерисоваться и только потом плавно показываем
+      setTimeout(function () {
+        el.removeAttribute("data-rs-gwait")
+      }, 1100)
+    } else {
+      el.removeAttribute("data-rs-gwait")
     }
   }
 
