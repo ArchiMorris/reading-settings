@@ -91,27 +91,27 @@ html:root[data-rs-scheme="terminal"] .callout[data-callout="todo"] {
 }
 
 html:root[data-rs-scheme="terminal"] .callout[data-callout="tip"] {
-  --color: #b8ff4d !important;
-  --border: #b8ff4d44 !important;
-  --bg: #b8ff4d10 !important;
+  --color: #b2ffd6 !important;
+  --border: #b2ffd644 !important;
+  --bg: #b2ffd610 !important;
 }
 
 html:root[data-rs-scheme="terminal"] .callout[data-callout="success"] {
-  --color: #7dff7d !important;
-  --border: #7dff7d44 !important;
-  --bg: #7dff7d10 !important;
+  --color: #00ff66 !important;
+  --border: #00ff6644 !important;
+  --bg: #00ff6610 !important;
 }
 
 html:root[data-rs-scheme="terminal"] .callout[data-callout="question"] {
-  --color: #ffe24d !important;
-  --border: #ffe24d44 !important;
-  --bg: #ffe24d10 !important;
+  --color: #c6ff4d !important;
+  --border: #c6ff4d44 !important;
+  --bg: #c6ff4d10 !important;
 }
 
 html:root[data-rs-scheme="terminal"] .callout[data-callout="warning"] {
-  --color: #ffb84d !important;
-  --border: #ffb84d44 !important;
-  --bg: #ffb84d10 !important;
+  --color: #ffee33 !important;
+  --border: #ffee3344 !important;
+  --bg: #ffee3310 !important;
 }
 
 html:root[data-rs-scheme="terminal"] .callout[data-callout="failure"] {
@@ -344,11 +344,23 @@ html:root[data-rs-lh="xloose"] .center article :is(p, li, blockquote, td, th, dt
   line-height: 2.15 !important;
 }
 
+/* Заголовки выносных блоков: свой интервал, иначе значок и текст "плывут". */
+html:root[data-rs-lh] .center article .callout-title p,
+html:root[data-rs-lh] .center article .callout-title-inner p {
+  line-height: 1.5 !important;
+}
+
 /* ---------- Ширина текстовой области ----------
    По умолчанию средняя колонка 850px. У .center в Quartz стоит min-width: 100%,
    поэтому для узкой ширины его нужно сбросить, иначе max-width не сработает. */
 
 html:root[data-rs-width="narrow"] #quartz-body > .center {
+  max-width: 40rem;
+  min-width: 0;
+  width: 100%;
+  justify-self: center;
+}
+html:root[data-rs-width="narrow"] #quartz-body > footer {
   max-width: 40rem;
   min-width: 0;
   width: 100%;
@@ -405,13 +417,18 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
   --dark: #d6ffe4 !important;
 }
 
-/* ---------- Боковые панели (только на широких экранах) ---------- */
+/* ---------- Боковые панели (только на широких экранах) ----------
+   Скрипт убирает колонку скрытой панели из сетки и ставит data-rs-collapsed:
+   тогда панель убирается полностью (display: none) и место освобождается.
+   Если раскладка сетки не подошла, остаётся запасной вариант: панель только прячется. */
 
 @media (min-width: 801px) {
-  html:root[data-rs-left="off"] #quartz-body > .left.sidebar {
-    display: none !important;
-  }
+  html:root[data-rs-left="off"] #quartz-body > .left.sidebar,
   html:root[data-rs-right="off"] #quartz-body > .right.sidebar {
+    visibility: hidden !important;
+  }
+  html:root[data-rs-collapsed~="left"] #quartz-body > .left.sidebar,
+  html:root[data-rs-collapsed~="right"] #quartz-body > .right.sidebar {
     display: none !important;
   }
 }
