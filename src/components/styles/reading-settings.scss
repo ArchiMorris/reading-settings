@@ -49,6 +49,18 @@ html:root[data-rs-scheme="terminal"] {
   color-scheme: dark;
 }
 
+/* ---------- Мини-граф: без "дёрганья" при загрузке ----------
+   Граф перерисовывается после загрузки, чтобы взять цвета выбранной схемы.
+   Пока идёт перерисовка, он невидим, потом плавно проявляется. */
+
+html:root[data-rs-scheme] .graph-outer,
+html:root[data-rs-contrast] .graph-outer {
+  transition: opacity 0.3s ease;
+}
+html:root[data-rs-gwait] .graph-outer {
+  opacity: 0;
+}
+
 /* ---------- Выносные блоки (callout) ----------
    У каждого типа свой цвет. Имена переменных --color, --border, --bg
    подтверждены по стилям сайта. Для схемы "как на сайте" цвета не трогаем. */
@@ -360,11 +372,14 @@ html:root[data-rs-width="narrow"] #quartz-body > .center {
   width: 100%;
   justify-self: center;
 }
-html:root[data-rs-width="narrow"] #quartz-body > footer {
+html:root[data-rs-width="narrow"] #quartz-body footer {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 40rem;
   min-width: 0;
-  width: 100%;
-  justify-self: center;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-self: center !important;
 }
 html:root[data-rs-width="wide"] #quartz-root.page,
 html:root[data-rs-width="wide"] #quartz-root.page > #quartz-body {
