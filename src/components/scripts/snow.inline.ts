@@ -1,23 +1,18 @@
 // @ts-nocheck
-// Падающий снег: лёгкая анимация на canvas поверх страницы.
-// Включается и выключается кнопкой со снежинкой, выбор запоминается в localStorage (ключ rs-snow).
+// Падающий снег на CSS-анимациях: скрипт только создаёт снежинки один раз,
+// а двигает их сам браузер на видеокарте (transform), поэтому лишней нагрузки
+// на основной поток нет и снег не лагает даже когда страница занята (граф и т.п.).
+// Включается и выключается кнопкой со снежинкой; выбор хранится в localStorage (ключ rs-snow).
 // Если у посетителя в системе включено "уменьшить движение", снег по умолчанию выключен.
 ;(function () {
   var KEY = "rs-snow"
-  var MIN_FLAKES = 22 // меньше этого не бывает даже на маленьком экране
-  var MAX_FLAKES = 70 // потолок на больших экранах: чтобы снег не мешал чтению
+  var MIN_FLAKES = 14 // на маленьком экране (телефон)
+  var MAX_FLAKES = 60 // потолок на больших экранах: чтобы снег не мешал чтению
   var AREA_PER_FLAKE = 26000 // одна снежинка на столько пикселей площади окна
-  var TWO_PI = Math.PI * 2
 
-  var canvas = null
-  var ctx = null
-  var raf = 0
-  var flakes = []
-  var w = 0
-  var h = 0
-  var last = 0
-  var color = "#ffffff"
-  var running = false
+  var layer = null
+  var built = 0 // сколько снежинок сейчас создано
+  var builtH = 0
 
   function reducedMotion() {
     try {
@@ -50,6 +45,7 @@
 
   // На тёмном фоне снег белый, на светлом (сепия, бумага) серо-голубой, иначе его не видно.
   function pickColor() {
+    if (!layer) return
     var dark = true
     try {
       var raw = getComputedStyle(document.documentElement).getPropertyValue("--light").trim()
@@ -62,93 +58,62 @@
         dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 140
       }
     } catch (e) {}
-    color = dark ? "#ffffff" : "#8aa3bb"
+    layer.style.setProperty("--rs-flake-color", dark ? "#ffffff" : "#8aa3bb")
   }
 
   function targetCount() {
-    var n = Math.round((w * h) / AREA_PER_FLAKE)
+    var n = Math.round((window.innerWidth * window.innerHeight) / AREA_PER_FLAKE)
     return Math.max(MIN_FLAKES, Math.min(MAX_FLAKES, n))
   }
 
-  function make(initial) {
-    return {
-      x: Math.random() * w,
-      y: initial ? Math.random() * h : -8,
-      r: 1.1 + Math.random() * 1.7, // радиус 1.1-2.8 px
-      v: 0.35 + Math.random() * 0.8, // скорость падения
-      a: 0.35 + Math.random() * 0.4, // прозрачность
-      p: Math.random() * TWO_PI, // фаза покачивания
-      s: 0.4 + Math.random() * 0.8, // частота покачивания
-    }
+  function rnd(a, b) {
+    return a + Math.random() * (b - a)
   }
 
-  function resize() {
-    if (!canvas || !ctx) return
-    var dpr = Math.min(window.devicePixelRatio || 1, 2)
-    w = window.innerWidth
-    h = window.innerHeight
-    canvas.width = Math.round(w * dpr)
-    canvas.height = Math.round(h * dpr)
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  function build() {
+    if (!layer) return
     var n = targetCount()
-    while (flakes.length < n) flakes.push(make(true))
-    if (flakes.length > n) flakes.length = n
-  }
-
-  function frame(t) {
-    if (!running) return
-    var dt = Math.min(48, t - last) / 16.67
-    last = t
-    ctx.clearRect(0, 0, w, h)
-    ctx.fillStyle = color
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i]
-      f.y += f.v * dt
-      f.x += Math.sin(f.p + f.y * 0.012 * f.s) * 0.35 * dt
-      if (f.y > h + 6 || f.x < -10 || f.x > w + 10) {
-        flakes[i] = f = make(false)
-      }
-      ctx.globalAlpha = f.a
-      ctx.beginPath()
-      ctx.arc(f.x, f.y, f.r, 0, TWO_PI)
-      ctx.fill()
+    layer.textContent = ""
+    layer.style.setProperty("--rs-h", window.innerHeight + 20 + "px")
+    for (var i = 0; i < n; i++) {
+      var size = rnd(2.2, 5.2)
+      // крупные снежинки (они "ближе") падают чуть быстрее
+      var fall = rnd(11, 19) - (size - 2.2) * 1.4
+      var sway = rnd(3.5, 7)
+      var el = document.createElement("i")
+      el.className = "rs-flake"
+      el.style.setProperty("--x", rnd(0, 100).toFixed(1) + "%")
+      el.style.setProperty("--s", size.toFixed(1) + "px")
+      el.style.setProperty("--o", rnd(0.35, 0.75).toFixed(2))
+      el.style.setProperty("--d", fall.toFixed(1) + "s")
+      el.style.setProperty("--delay", (-rnd(0, fall)).toFixed(1) + "s")
+      el.style.setProperty("--w", rnd(6, 22).toFixed(0) + "px")
+      el.style.setProperty("--sd", sway.toFixed(1) + "s")
+      el.style.setProperty("--sdelay", (-rnd(0, sway)).toFixed(1) + "s")
+      layer.appendChild(el)
     }
-    ctx.globalAlpha = 1
-    raf = requestAnimationFrame(frame)
+    built = n
+    builtH = window.innerHeight
   }
 
-  function start() {
-    if (running || !canvas) return
-    running = true
-    canvas.style.display = "block"
-    pickColor()
-    resize()
-    last = performance.now()
-    raf = requestAnimationFrame(frame)
-  }
-
-  function stop() {
-    running = false
-    cancelAnimationFrame(raf)
-    if (ctx && w) ctx.clearRect(0, 0, w, h)
-    if (canvas) canvas.style.display = "none"
-  }
-
-  function syncButton(on) {
+  function show(on) {
     var b = document.querySelector(".rs-snow")
     if (b) b.setAttribute("aria-pressed", String(on))
+    if (!layer) return
+    if (on) {
+      if (!built) build()
+      pickColor()
+      layer.style.display = "block"
+    } else {
+      layer.style.display = "none"
+    }
   }
 
   function init() {
-    stop()
-    flakes = []
-    canvas = document.querySelector(".rs-snow-canvas")
-    ctx = canvas ? canvas.getContext("2d") : null
-    if (!canvas || !ctx) return
-    var on = isOn()
-    syncButton(on)
-    if (on) start()
-    else canvas.style.display = "none"
+    layer = document.querySelector(".rs-snow-layer")
+    built = 0
+    if (!layer) return
+    show(isOn())
   }
 
   if (!window.__snowBound) {
@@ -159,28 +124,22 @@
       if (!t || !t.closest || !t.closest(".rs-snow")) return
       var on = !isOn()
       remember(on)
-      syncButton(on)
-      if (on) start()
-      else stop()
+      show(on)
     })
 
+    // При смене размера окна пересоздаём снежинки только если нужное число или высота изменились.
     var timer
     window.addEventListener("resize", function () {
       clearTimeout(timer)
       timer = setTimeout(function () {
-        if (running) resize()
-      }, 150)
-    })
-
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) last = performance.now()
+        if (!layer || layer.style.display === "none") return
+        if (targetCount() !== built || Math.abs(window.innerHeight - builtH) > 120) build()
+      }, 250)
     })
 
     // Схема или тема поменялись: подбираем цвет снежинок заново.
     try {
-      new MutationObserver(function () {
-        if (running) pickColor()
-      }).observe(document.documentElement, {
+      new MutationObserver(pickColor).observe(document.documentElement, {
         attributes: true,
         attributeFilter: ["data-rs-scheme", "data-rs-contrast", "saved-theme"],
       })
@@ -195,9 +154,8 @@
     globalThis.__SNOW_TEST__ = {
       isOn: isOn,
       targetCount: targetCount,
-      stop: stop,
-      getFlakes: function () {
-        return flakes.length
+      built: function () {
+        return built
       },
     }
   }
