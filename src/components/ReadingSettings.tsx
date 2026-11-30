@@ -103,7 +103,7 @@ export default ((_opts?: ReadingSettingsOptions) => {
   const Component: QuartzComponent = () => {
     return (
       <div class="rs-root" data-open="false">
-        <canvas class="rs-snow-canvas" aria-hidden="true"></canvas>
+        <div class="rs-snow-layer" aria-hidden="true"></div>
         <button
           type="button"
           class="rs-snow"
