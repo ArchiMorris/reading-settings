@@ -4,6 +4,8 @@ import style from "./styles/reading-settings.scss";
 import afterScript from "./scripts/settings.inline.ts";
 // @ts-expect-error - inline script import handled by Quartz bundler
 import beforeScript from "./scripts/before.inline.ts";
+// @ts-expect-error - inline script import handled by Quartz bundler
+import snowScript from "./scripts/snow.inline.ts";
 
 type Choice = readonly [value: string, label: string];
 
@@ -101,6 +103,34 @@ export default ((_opts?: ReadingSettingsOptions) => {
   const Component: QuartzComponent = () => {
     return (
       <div class="rs-root" data-open="false">
+        <canvas class="rs-snow-canvas" aria-hidden="true"></canvas>
+        <button
+          type="button"
+          class="rs-snow"
+          aria-pressed="true"
+          aria-label="Снежинки"
+          title="Снежинки: включить или выключить"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            {[0, 60, 120, 180, 240, 300].map((deg) => (
+              <path
+                key={deg}
+                d="M12 12V2.5M12 6l-2.2-2.2M12 6l2.2-2.2"
+                transform={`rotate(${deg} 12 12)`}
+              />
+            ))}
+          </svg>
+        </button>
         <button
           type="button"
           class="rs-toggle"
@@ -145,7 +175,7 @@ export default ((_opts?: ReadingSettingsOptions) => {
 
   Component.css = style;
   Component.beforeDOMLoaded = beforeScript;
-  Component.afterDOMLoaded = afterScript;
+  Component.afterDOMLoaded = afterScript + ";\n" + snowScript;
 
   return Component;
 }) satisfies QuartzComponentConstructor;
