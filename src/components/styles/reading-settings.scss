@@ -581,13 +581,51 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
 
 /* ---------- Снег ---------- */
 
-.rs-snow-canvas {
+/* Слой со снежинками: каждая снежинка это маленький элемент, который двигают CSS-анимации
+   (падение и покачивание). Анимацию ведёт видеокарта, скрипт кадры не считает. */
+.rs-snow-layer {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
   pointer-events: none;
+  contain: layout paint style;
+  display: none;
+}
+
+.rs-flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--rs-flake-color, #ffffff);
+  opacity: var(--o);
+  will-change: transform;
+  animation:
+    rs-fall var(--d) linear var(--delay) infinite,
+    rs-sway var(--sd) ease-in-out var(--sdelay) infinite alternate;
+}
+
+@keyframes rs-fall {
+  from {
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    transform: translate3d(0, var(--rs-h, 110vh), 0);
+  }
+}
+
+@keyframes rs-sway {
+  from {
+    translate: calc(var(--w) * -1) 0;
+  }
+  to {
+    translate: var(--w) 0;
+  }
 }
 
 .rs-snow {
@@ -614,7 +652,7 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
 }
 
 @media print {
-  .rs-snow-canvas,
+  .rs-snow-layer,
   .rs-snow {
     display: none !important;
   }
