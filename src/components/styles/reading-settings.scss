@@ -461,7 +461,8 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
   font-family: var(--bodyFont);
 }
 
-.rs-toggle {
+.rs-toggle,
+.rs-snow {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -477,11 +478,13 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
   cursor: pointer;
 }
 
-.rs-toggle:hover {
+.rs-toggle:hover,
+.rs-snow:hover {
   border-color: var(--secondary);
 }
 
 .rs-toggle:focus-visible,
+.rs-snow:focus-visible,
 .rs-opt:focus-visible,
 .rs-reset:focus-visible {
   outline: 2px solid var(--secondary);
@@ -574,4 +577,45 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
 .rs-reset:hover {
   border-color: var(--secondary);
   color: var(--secondary);
+}
+
+/* ---------- Снег ---------- */
+
+.rs-snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.rs-snow {
+  position: absolute;
+  right: 3.25rem;
+  bottom: 0;
+}
+
+/* выключено: серый значок с перечёркивающей линией */
+.rs-snow[aria-pressed="false"] {
+  color: var(--gray);
+}
+
+.rs-snow[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.7rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+@media print {
+  .rs-snow-canvas,
+  .rs-snow {
+    display: none !important;
+  }
 }
