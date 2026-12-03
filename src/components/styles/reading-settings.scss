@@ -362,6 +362,24 @@ html:root[data-rs-lh] .center article .callout-title-inner p {
   line-height: 1.5 !important;
 }
 
+/* Размер текста: значки и название выносного блока должны оставаться на одной линии.
+   Значок и шеврон выровнены по центру, внутри заголовка нет лишних отступов. */
+html:root[data-rs-size] .center article .callout-title {
+  align-items: center !important;
+  line-height: 1.4 !important;
+}
+html:root[data-rs-size] .center article .callout-title-inner,
+html:root[data-rs-size] .center article .callout-title-inner p {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
+}
+html:root[data-rs-size] .center article .callout-icon,
+html:root[data-rs-size] .center article .fold-callout-icon {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
 /* ---------- Ширина текстовой области ----------
    По умолчанию средняя колонка 850px. У .center в Quartz стоит min-width: 100%,
    поэтому для узкой ширины его нужно сбросить, иначе max-width не сработает. */
@@ -462,7 +480,8 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
 }
 
 .rs-toggle,
-.rs-snow {
+.rs-snow,
+.rs-top {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -479,12 +498,14 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
 }
 
 .rs-toggle:hover,
-.rs-snow:hover {
+.rs-snow:hover,
+.rs-top:hover {
   border-color: var(--secondary);
 }
 
 .rs-toggle:focus-visible,
 .rs-snow:focus-visible,
+.rs-top:focus-visible,
 .rs-opt:focus-visible,
 .rs-reset:focus-visible {
   outline: 2px solid var(--secondary);
@@ -577,6 +598,39 @@ html:root[data-rs-contrast="high"][data-rs-scheme="terminal"] {
 .rs-reset:hover {
   border-color: var(--secondary);
   color: var(--secondary);
+}
+
+/* ---------- Кнопка "Наверх" ---------- */
+
+.rs-top {
+  position: absolute;
+  right: 6.5rem;
+  bottom: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.rs-top[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-top {
+    transition: none;
+  }
+}
+
+@media print {
+  .rs-top {
+    display: none !important;
+  }
 }
 
 /* ---------- Снег ---------- */
